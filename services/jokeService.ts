@@ -155,7 +155,7 @@ class JokeService {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${config.gemini.apiKey}`
+            'x-goog-api-key': config.gemini.apiKey
           },
           body: JSON.stringify({
             contents: [{
