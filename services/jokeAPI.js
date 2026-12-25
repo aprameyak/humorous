@@ -7,7 +7,9 @@ export async function fetchExternalJokes() {
       throw new Error('Failed to fetch jokes');
     }
     const jokes = await response.json();
-    return jokes.map((joke) => `${joke.setup} - ${joke.punchline}`);
+    return jokes
+      .filter((joke) => joke?.setup && joke?.punchline)
+      .map((joke) => `${joke.setup} - ${joke.punchline}`);
   } catch (error) {
     console.error('Error fetching external jokes:', error);
     return [];
