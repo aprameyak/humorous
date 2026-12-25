@@ -68,7 +68,7 @@ npm run dev
 
 - `App.tsx` reads the Supabase session. Without one it shows `LoginScreen`; with one it switches between `HomeScreen`, `JokeFeed` and `ProfileScreen` using local state (there is no navigation library). It also handles deep links containing `access_token` and `refresh_token` and starts or stops the background job on auth changes.
 - `services/jokeService.ts` is the joke source used by the feed. `generateJokesBatch()` fetches ten jokes from the Official Joke API (or five from JokeAPI if that returns nothing), shuffles them, and keeps up to 50 in an in-memory cache. `getJokesForFeed()` hands out jokes the session has not shown yet. Jokes are not stored in Supabase.
-- `jokeService.ts` also calls Google Gemini (`gemini-1.5-flash-latest`) for extra jokes, but it sends the API key as an `Authorization: Bearer` header instead of the `key` query parameter, so expect those requests to fail and the feed to come from the joke APIs until that is fixed.
+- `jokeService.ts` also calls Google Gemini (`gemini-3.8-flash`) for extra jokes.
 - `supabaseClient.ts` creates the Supabase client from the two `EXPO_PUBLIC_SUPABASE_*` variables. `config.ts` holds the Gemini settings and app constants.
 - `hooks/useJokes.ts` and `hooks/useSupabase.ts` contain an earlier design with Gemini-generated jokes, per-user humor style weights (`user_preferences`), reactions (`joke_reactions`) and seen jokes (`seen_jokes`). These hooks are not imported by any screen. The home screen describes swipe up as like and swipe down as dislike, but the feed currently treats both as "next" and does not record reactions.
 - The Supabase table schema and the `delete-account` function are not included in this repo.

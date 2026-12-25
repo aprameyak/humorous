@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY;
-const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent';
+const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 import { fetchExternalJokes } from '../services/jokeAPI';
 import { useSupabase } from './useSupabase';
 
