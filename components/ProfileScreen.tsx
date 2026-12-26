@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,7 @@ import {
   SafeAreaView,
   Alert,
   Linking,
+  ActivityIndicator,
 } from 'react-native';
 import { supabase } from '../supabaseClient';
 
@@ -15,6 +16,8 @@ interface ProfileScreenProps {
 }
 
 export default function ProfileScreen({ onBack }: ProfileScreenProps) {
+  const [busy, setBusy] = useState(false);
+
   const handleSignOut = async () => {
     Alert.alert(
       'Sign Out',
@@ -25,6 +28,7 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
           text: 'Sign Out',
           style: 'destructive',
           onPress: async () => {
+            setBusy(true);
             try {
               console.log('Attempting to sign out...');
               const { error } = await supabase.auth.signOut();
@@ -37,6 +41,8 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
             } catch (error) {
               console.error('Error signing out:', error);
               Alert.alert('Error', 'An unexpected error occurred.');
+            } finally {
+              setBusy(false);
             }
           }
         }
@@ -54,6 +60,7 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
           text: 'Delete Account',
           style: 'destructive',
           onPress: async () => {
+            setBusy(true);
             try {
               console.log('Attempting to delete account...');
               const { error } = await supabase.functions.invoke('delete-account', { method: 'POST' });
@@ -67,6 +74,8 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
             } catch (e) {
               console.error('Unexpected error deleting account:', e);
               Alert.alert('Error', 'Unexpected error deleting account.');
+            } finally {
+              setBusy(false);
             }
           }
         }
@@ -144,7 +153,7 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
             <Text style={styles.menuItemArrow}>→</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.menuItem} onPress={handleDeleteAccount}>
+          <TouchableOpacity style={styles.menuItem} onPress={handleDeleteAccount} disabled={busy}>
             <Text style={[styles.menuItemText, styles.dangerText]}>Delete Account</Text>
             <Text style={styles.menuItemArrow}>→</Text>
           </TouchableOpacity>
@@ -152,6 +161,7 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
           <TouchableOpacity
             style={[styles.menuItem, styles.lastMenuItem]}
             onPress={handleSignOut}
+            disabled={busy}
             accessibilityRole="button"
             accessibilityLabel="Log out"
             accessibilityHint="Asks for confirmation before signing out"
@@ -161,6 +171,7 @@ export default function ProfileScreen({ onBack }: ProfileScreenProps) {
           </TouchableOpacity>
         </View>
 
+        {busy && <ActivityIndicator size="large" color="#ffffff" />}
       </View>
     </SafeAreaView>
   );
