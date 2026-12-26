@@ -4,21 +4,11 @@ const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY;
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent';
 import { fetchExternalJokes } from '../services/jokeAPI';
 import { useSupabase } from './useSupabase';
+import { MIN_REQUEST_INTERVAL, MAX_REQUESTS_PER_MINUTE, wait, exponentialBackoff } from '../utils/rateLimit';
 
 let lastRequestTime = 0;
-const MIN_REQUEST_INTERVAL = 2000;
 let requestCount = 0;
-const MAX_REQUESTS_PER_MINUTE = 15;
 let requestResetTime = 0;
-
-const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-const exponentialBackoff = (attempt: number) => {
-  const baseDelay = 1000;
-  const maxDelay = 30000;
-  const delay = Math.min(baseDelay * Math.pow(2, attempt), maxDelay);
-  return wait(delay);
-};
 
 export const useJokes = () => {
   const [loading, setLoading] = useState(false);
