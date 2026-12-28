@@ -1,17 +1,14 @@
 import { NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { complete } from "../../lib/llm";
 
 const topicPrompt = "Write a joke about the following topic and send it without additional text: ";
 const randomPrompt = "Write a joke about any topic and send it without additional text";
 
 async function joke(prompt: string) {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  if (!process.env.LLM_API_KEY && !process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY is not set");
   }
-  const model = new GoogleGenerativeAI(apiKey).getGenerativeModel({ model: "gemini-3.5-flash-lite" });
-  const result = await model.generateContent({ contents: [{ role: "user", parts: [{ text: prompt }] }] });
-  return result.response.text();
+  return complete(prompt);
 }
 
 export async function GET() {
