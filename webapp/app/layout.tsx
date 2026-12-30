@@ -1,6 +1,6 @@
 export const metadata = {
   title: 'Humorous',
-  description: 'Created by Aprameya Kannan',
+  description: 'Browse jokes and share favorites.',
 }
 
 export default function RootLayout({
