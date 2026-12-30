@@ -1,7 +1,25 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "humorous-admin",
-  "main": ".open-next/worker.js",
+  "main": "edge.mjs",
+  "ratelimits": [
+    {
+      "name": "AI_LIMIT",
+      "namespace_id": "47100",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    },
+    {
+      "name": "AI_TOTAL",
+      "namespace_id": "47101",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ],
   "compatibility_date": "2026-11-03",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" }
