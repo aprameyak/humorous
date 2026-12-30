@@ -17,6 +17,8 @@ function Icon({ src, alt, width, height }: Readonly<{ src: string; alt: string; 
   );
 }
 
+export const metadata = { alternates: { canonical: "https://humorousadmin.aprameyakannan.com/" } };
+
 export default function Home() {
   return (
     <div style={{
@@ -30,6 +32,18 @@ export default function Home() {
       background: '#18181b',
       color: '#fafafa'
     }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "Humorous",
+            url: "https://humorousadmin.aprameyakannan.com/",
+            description: "Browse jokes and share favorites.",
+          }),
+        }}
+      />
       <div style={{
         textAlign: 'center',
         maxWidth: '600px'
