@@ -1,6 +1,6 @@
 # Humorous
 
-Humorous is an iOS app for scrolling through jokes one card at a time. You sign in with email and password, open the feed, and swipe to get the next joke. It is built with Expo and React Native, uses Supabase for accounts, and is listed on the [App Store](https://apps.apple.com/app/id6749724481).
+Humorous is an iOS app for scrolling through jokes one card at a time. You sign in with email and password, open the feed, and swipe to get the next joke. It is built with Expo and React Native, uses Supabase for accounts, and was previously listed on the App Store (no longer available there).
 
 This repo also contains `webapp/`, a small Next.js site with the app's landing, support and privacy pages, plus LaughALot at `/laughalot`, a page that generates a joke on a topic you enter, or a random one, with Gemini.
 
